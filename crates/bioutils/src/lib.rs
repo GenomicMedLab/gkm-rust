@@ -1,3 +1,4 @@
+pub mod digest;
 pub mod normalize;
 pub mod sequences;
 

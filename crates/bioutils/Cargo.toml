@@ -6,3 +6,5 @@ description = "Rust port of the biocommons bioutils library for bioinformatics u
 readme = "README.md"
 
 [dependencies]
+base64 = "0.22.1"
+hex = "0.4.3"
