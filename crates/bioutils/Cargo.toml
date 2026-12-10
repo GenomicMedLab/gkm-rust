@@ -2,5 +2,7 @@
 name = "bioutils"
 version = "0.1.0"
 edition = "2024"
+description = "Rust port of the biocommons bioutils library for bioinformatics utilities and lookup tables"
+readme = "README.md"
 
 [dependencies]
