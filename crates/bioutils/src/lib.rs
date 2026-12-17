@@ -1,6 +1,14 @@
+pub mod accessions;
+pub mod assemblies;
+pub mod coordinates;
+pub mod cytobands;
 pub mod digest;
 pub mod normalize;
+pub mod par;
+pub mod seqfetcher;
+pub mod sequence_digests;
 pub mod sequences;
+pub mod vmc_digest;
 
 pub fn add(left: u64, right: u64) -> u64 {
     left + right
