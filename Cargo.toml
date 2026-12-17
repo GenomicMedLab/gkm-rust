@@ -1,3 +1,3 @@
 [workspace]
-members = ["crates/bioutils", "crates/gkm-core"]
+members = ["crates/bioutils", "crates/gkm-core", "crates/vrs"]
 resolver = "3"
