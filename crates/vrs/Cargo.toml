@@ -4,8 +4,13 @@ version = "0.1.0"
 edition = "2024"
 description = "Validated Rust models for GA4GH VRS 2.0.1"
 
+[features]
+refget = ["dep:gtars-refget"]
+
+
 [dependencies]
 gkm-core = { path = "../gkm-core" }
+gtars-refget = { version = "0.12", optional = true }
 regex = "1"
 serde = { version = "1", features = ["derive"] }
 

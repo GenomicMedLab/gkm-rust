@@ -1,0 +1,95 @@
+use std::{
+    io::{self, Write},
+    path::{Path, PathBuf},
+    process::ExitCode,
+};
+
+use clap::{Parser, Subcommand};
+use gtars_refget::store::RefgetStore;
+use vrs::dataproxy::{DataProxy, DataProxyError, refget::RefgetDataProxy};
+
+#[derive(Parser)]
+#[command(about = "Command-line tools for GA4GH VRS")]
+struct Cli {
+    #[command(subcommand)]
+    command: Command,
+}
+
+#[derive(Subcommand)]
+enum Command {
+    /// Query sequences in a Refget store.
+    Dataproxy {
+        /// Path to an existing local Refget store.
+        #[arg(long, value_name = "DIR")]
+        store: PathBuf,
+        #[command(subcommand)]
+        lookup: Lookup,
+    },
+}
+
+#[derive(Subcommand)]
+enum Lookup {
+    /// Print a sequence or a half-open slice.
+    Sequence {
+        #[arg(value_name = "ID")]
+        id: String,
+        /// Zero-based inclusive start, defaulting to zero.
+        #[arg(long, allow_negative_numbers = true)]
+        start: Option<i64>,
+        /// Zero-based exclusive end, defaulting to the sequence length.
+        #[arg(long, allow_negative_numbers = true)]
+        end: Option<i64>,
+    },
+    /// Print the sequence length in residues.
+    Length {
+        #[arg(value_name = "ID")]
+        id: String,
+    },
+    /// Print namespace-qualified sequence aliases, one per line.
+    Aliases {
+        #[arg(value_name = "ID")]
+        id: String,
+    },
+}
+
+fn open_data_proxy(store_dir: &Path) -> Result<Box<dyn DataProxy>, DataProxyError> {
+    let store = RefgetStore::open_local(store_dir).map_err(|error| DataProxyError::Backend {
+        source: error.into_boxed_dyn_error(),
+    })?;
+    Ok(Box::new(RefgetDataProxy::new(store.into_readonly())))
+}
+
+fn run(cli: Cli, mut output: impl Write) -> Result<(), Box<dyn std::error::Error>> {
+    match cli.command {
+        Command::Dataproxy { store, lookup } => {
+            let provider = open_data_proxy(&store)?;
+            match lookup {
+                Lookup::Sequence { id, start, end } => {
+                    writeln!(output, "{}", provider.get_sequence(&id, start, end)?)?;
+                }
+                Lookup::Length { id } => {
+                    writeln!(output, "{}", provider.get_length(&id)?)?;
+                }
+                Lookup::Aliases { id } => {
+                    let mut aliases = provider.get_aliases(&id)?;
+                    aliases.sort_unstable();
+                    for alias in aliases {
+                        writeln!(output, "{alias}")?;
+                    }
+                }
+            }
+        }
+    }
+    output.flush()?;
+    Ok(())
+}
+
+fn main() -> ExitCode {
+    match run(Cli::parse(), io::stdout().lock()) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("vrs: {error}");
+            ExitCode::FAILURE
+        }
+    }
+}

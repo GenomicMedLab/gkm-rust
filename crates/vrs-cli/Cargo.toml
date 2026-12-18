@@ -1,0 +1,17 @@
+[package]
+name = "vrs-cli"
+version = "0.1.0"
+edition = "2024"
+description = "Command-line tools for GA4GH VRS"
+
+[[bin]]
+name = "vrs"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+gtars-refget = "0.12"
+vrs = { path = "../vrs", features = ["refget"] }
+
+[dev-dependencies]
+tempfile = "3"
