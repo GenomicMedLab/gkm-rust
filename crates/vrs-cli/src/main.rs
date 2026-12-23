@@ -21,9 +21,9 @@ struct Cli {
 enum Command {
     /// Fetch or query sequences in a Refget store.
     Dataproxy {
-        /// Path to a local Refget store. Fetch creates it if missing.
+        /// Local Refget store (default ~/.cache/vrs/refget). Fetch creates it if missing.
         #[arg(long, value_name = "DIR")]
-        store: PathBuf,
+        store: Option<PathBuf>,
         #[command(subcommand)]
         lookup: Lookup,
     },
@@ -32,7 +32,12 @@ enum Command {
 #[derive(Subcommand)]
 enum Lookup {
     /// Download one versioned nucleotide RefSeq accession from NCBI and print its GA4GH ID.
-    Fetch { accession: String },
+    Fetch {
+        accession: String,
+        /// Hide download progress while keeping the GA4GH ID and errors visible.
+        #[arg(short, long)]
+        quiet: bool,
+    },
     /// Print a sequence or a half-open slice.
     Sequence {
         #[arg(value_name = "ID")]
@@ -66,10 +71,13 @@ fn open_data_proxy(store_dir: &Path) -> Result<Box<dyn DataProxy>, DataProxyErro
 fn run(cli: Cli, mut output: impl Write) -> Result<(), Box<dyn std::error::Error>> {
     match cli.command {
         Command::Dataproxy { store, lookup } => {
+            let store = store
+                .or_else(|| std::env::home_dir().map(|home| home.join(".cache/vrs/refget")))
+                .ok_or("could not determine home directory, specify --store DIR")?;
             let provider = || open_data_proxy(&store);
             match lookup {
-                Lookup::Fetch { accession } => {
-                    writeln!(output, "{}", fetch::ncbi(&store, &accession)?)?
+                Lookup::Fetch { accession, quiet } => {
+                    writeln!(output, "{}", fetch::ncbi(&store, &accession, quiet)?)?
                 }
                 Lookup::Sequence { id, start, end } => {
                     writeln!(output, "{}", provider()?.get_sequence(&id, start, end)?)?;

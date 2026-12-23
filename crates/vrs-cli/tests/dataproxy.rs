@@ -95,3 +95,42 @@ fn top_level_help_lists_dataproxy_without_a_store() {
     assert!(stdout.contains("dataproxy"));
     assert!(!stdout.contains("--store"));
 }
+
+#[test]
+fn quiet_fetch_still_reports_invalid_accessions() {
+    let directory = tempdir().unwrap();
+    for flag in ["-q", "--quiet"] {
+        let output = lookup(directory.path(), &["fetch", "invalid", flag]);
+        assert!(output.stdout.is_empty());
+        assert_error(output, "expected a versioned nucleotide RefSeq accession");
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn default_store_uses_home_unless_overridden() {
+    let home = tempdir().unwrap();
+    let path = home.path().join(".cache/vrs/refget");
+    let mut store = RefgetStore::on_disk(&path).unwrap();
+    let record = digest_sequence("example", b"ACGT");
+    let id = format!(
+        "ga4gh:SQ.{}",
+        record.metadata().sha512t24u.trim_start_matches("SQ.")
+    );
+    store.add_sequence_record(record, false).unwrap();
+    store.write().unwrap();
+    let query = |options: &[&str]| {
+        command()
+            .env("HOME", home.path())
+            .arg("dataproxy")
+            .args(options)
+            .args(["length", &id])
+            .output()
+            .unwrap()
+    };
+    assert_output(query(&[]), "4\n");
+    assert_error(
+        query(&["--store", home.path().to_str().unwrap()]),
+        "sequence provider failed",
+    );
+}
