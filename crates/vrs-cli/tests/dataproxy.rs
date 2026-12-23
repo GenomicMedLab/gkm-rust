@@ -51,6 +51,7 @@ fn queries_an_existing_refget_store() {
     store
         .add_sequence_alias("refseq", "example", digest)
         .unwrap();
+    store.write().unwrap();
     drop(store);
 
     for (args, expected) in [

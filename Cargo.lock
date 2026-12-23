@@ -1229,6 +1229,7 @@ dependencies = [
  "clap",
  "gtars-refget",
  "tempfile",
+ "ureq 2.12.1",
  "vrs",
 ]
 

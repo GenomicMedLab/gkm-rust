@@ -9,6 +9,7 @@ name = "vrs"
 path = "src/main.rs"
 
 [dependencies]
+ureq = "2.12"
 clap = { version = "4", features = ["derive"] }
 gtars-refget = "0.12"
 vrs = { path = "../vrs", features = ["refget"] }

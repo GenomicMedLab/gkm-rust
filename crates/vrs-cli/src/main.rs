@@ -1,3 +1,5 @@
+mod fetch;
+
 use std::{
     io::{self, Write},
     path::{Path, PathBuf},
@@ -17,9 +19,9 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    /// Query sequences in a Refget store.
+    /// Fetch or query sequences in a Refget store.
     Dataproxy {
-        /// Path to an existing local Refget store.
+        /// Path to a local Refget store. Fetch creates it if missing.
         #[arg(long, value_name = "DIR")]
         store: PathBuf,
         #[command(subcommand)]
@@ -29,6 +31,8 @@ enum Command {
 
 #[derive(Subcommand)]
 enum Lookup {
+    /// Download one versioned nucleotide RefSeq accession from NCBI and print its GA4GH ID.
+    Fetch { accession: String },
     /// Print a sequence or a half-open slice.
     Sequence {
         #[arg(value_name = "ID")]
@@ -62,16 +66,19 @@ fn open_data_proxy(store_dir: &Path) -> Result<Box<dyn DataProxy>, DataProxyErro
 fn run(cli: Cli, mut output: impl Write) -> Result<(), Box<dyn std::error::Error>> {
     match cli.command {
         Command::Dataproxy { store, lookup } => {
-            let provider = open_data_proxy(&store)?;
+            let provider = || open_data_proxy(&store);
             match lookup {
+                Lookup::Fetch { accession } => {
+                    writeln!(output, "{}", fetch::ncbi(&store, &accession)?)?
+                }
                 Lookup::Sequence { id, start, end } => {
-                    writeln!(output, "{}", provider.get_sequence(&id, start, end)?)?;
+                    writeln!(output, "{}", provider()?.get_sequence(&id, start, end)?)?;
                 }
                 Lookup::Length { id } => {
-                    writeln!(output, "{}", provider.get_length(&id)?)?;
+                    writeln!(output, "{}", provider()?.get_length(&id)?)?;
                 }
                 Lookup::Aliases { id } => {
-                    let mut aliases = provider.get_aliases(&id)?;
+                    let mut aliases = provider()?.get_aliases(&id)?;
                     aliases.sort_unstable();
                     for alias in aliases {
                         writeln!(output, "{alias}")?;
