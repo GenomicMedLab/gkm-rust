@@ -438,10 +438,12 @@ dependencies = [
 name = "gkm-core"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "chrono",
  "iri-string",
  "serde",
  "serde_json",
+ "sha2",
 ]
 
 [[package]]

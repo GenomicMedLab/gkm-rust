@@ -1,0 +1,510 @@
+[
+  [
+    {
+      "type": "SequenceReference",
+      "refgetAccession": "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul"
+    },
+    "{\"refgetAccession\":\"SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul\",\"type\":\"SequenceReference\"}",
+    null
+  ],
+  [
+    {
+      "type": "LengthExpression",
+      "length": 20000
+    },
+    "{\"length\":20000,\"type\":\"LengthExpression\"}",
+    null
+  ],
+  [
+    {
+      "sequence": "ACGT",
+      "type": "LiteralSequenceExpression"
+    },
+    "{\"sequence\":\"ACGT\",\"type\":\"LiteralSequenceExpression\"}",
+    null
+  ],
+  [
+    {
+      "type": "ReferenceLengthExpression",
+      "length": 11,
+      "repeatSubunitLength": 3,
+      "sequence": "CTCCTCCTCCT"
+    },
+    "{\"length\":11,\"repeatSubunitLength\":3,\"type\":\"ReferenceLengthExpression\"}",
+    null
+  ],
+  [
+    {
+      "end": 44908822,
+      "start": 44908821,
+      "sequenceReference": {
+        "id": "NC_000007.14",
+        "type": "SequenceReference",
+        "refgetAccession": "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul"
+      },
+      "type": "SequenceLocation"
+    },
+    "{\"end\":44908822,\"sequenceReference\":{\"refgetAccession\":\"SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul\",\"type\":\"SequenceReference\"},\"start\":44908821,\"type\":\"SequenceLocation\"}",
+    "ga4gh:SL.4t6JnYWqHwYw9WzBT_lmWBb3tLQNalkT"
+  ],
+  [
+    {
+      "end": [44908822, 44908922],
+      "start": [44908721, 44908821],
+      "sequenceReference": {
+        "id": "NC_000007.14",
+        "type": "SequenceReference",
+        "refgetAccession": "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul"
+      },
+      "type": "SequenceLocation"
+    },
+    "{\"end\":[44908822,44908922],\"sequenceReference\":{\"refgetAccession\":\"SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul\",\"type\":\"SequenceReference\"},\"start\":[44908721,44908821],\"type\":\"SequenceLocation\"}",
+    "ga4gh:SL.8-sGv9AY7GJT6QVgqbxhMXFNamnWcFJu"
+  ],
+  [
+    {
+      "end": [44908822, null],
+      "start": [44908721, 44908821],
+      "sequenceReference": {
+        "id": "NC_000007.14",
+        "type": "SequenceReference",
+        "refgetAccession": "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul"
+      },
+      "type": "SequenceLocation"
+    },
+    "{\"end\":[44908822,null],\"sequenceReference\":{\"refgetAccession\":\"SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul\",\"type\":\"SequenceReference\"},\"start\":[44908721,44908821],\"type\":\"SequenceLocation\"}",
+    "ga4gh:SL.XQAXpesghmuDHziAcDCAmESBOPKTBhwD"
+  ],
+  [
+    {
+      "end": [null, 44908822],
+      "start": [44908721, 44908821],
+      "sequenceReference": {
+        "id": "NC_000007.14",
+        "type": "SequenceReference",
+        "refgetAccession": "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul"
+      },
+      "type": "SequenceLocation"
+    },
+    "{\"end\":[null,44908822],\"sequenceReference\":{\"refgetAccession\":\"SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul\",\"type\":\"SequenceReference\"},\"start\":[44908721,44908821],\"type\":\"SequenceLocation\"}",
+    "ga4gh:SL.OYplG0vkUojmK2hDejylSykx-np3HPFP"
+  ],
+  [
+    {
+      "type": "Adjacency",
+      "adjoinedSequences": [
+        {
+          "type": "SequenceLocation",
+          "sequenceReference": {
+            "type": "SequenceReference",
+            "refgetAccession": "SQ.9KdcA9ZpY1Cpvxvg8bMSLYDUpsX6GDLO",
+            "residueAlphabet": "na",
+            "id": "NC_000002.11"
+          },
+          "start": 456
+        },
+        {
+          "type": "SequenceLocation",
+          "sequenceReference": {
+            "type": "SequenceReference",
+            "refgetAccession": "SQ.S_KjnFVz-FE7M0W6yoaUDgYxLPc1jyWU",
+            "residueAlphabet": "na",
+            "id": "NC_000001.10"
+          },
+          "end": 123
+        }
+      ]
+    },
+    "{\"adjoinedSequences\":[\"elmvUghL59i1XrD-Y7cwS__tBR6EEA98\",\"bv1nX0Bsy9udUKaOKAJ-SlrysigguPre\"],\"linker\":null,\"type\":\"Adjacency\"}",
+    "ga4gh:AJ.O0IbSYyhnBAtUsR51bpdoqeSo4YaDMFo"
+  ],
+  [
+    {
+      "type": "Adjacency",
+      "adjoinedSequences": [
+        {
+          "type": "SequenceLocation",
+          "sequenceReference": {
+            "type": "SequenceReference",
+            "refgetAccession": "SQ.S_KjnFVz-FE7M0W6yoaUDgYxLPc1jyWU",
+            "residueAlphabet": "na",
+            "id": "NC_000001.10"
+          },
+          "end": 123
+        },
+        {
+          "type": "SequenceLocation",
+          "sequenceReference": {
+            "type": "SequenceReference",
+            "refgetAccession": "SQ.9KdcA9ZpY1Cpvxvg8bMSLYDUpsX6GDLO",
+            "residueAlphabet": "na",
+            "id": "NC_000002.11"
+          },
+          "start": 456
+        }
+      ]
+    },
+    "{\"adjoinedSequences\":[\"bv1nX0Bsy9udUKaOKAJ-SlrysigguPre\",\"elmvUghL59i1XrD-Y7cwS__tBR6EEA98\"],\"linker\":null,\"type\":\"Adjacency\"}",
+    "ga4gh:AJ.8nZpyyB_ZRzvXIxWVdhTMRhxz0GlgkNU"
+  ],
+  [
+    {
+      "location": {
+        "end": 44908822,
+        "start": 44908821,
+        "sequenceReference": {
+          "id": "NC_0000019.10",
+          "type": "SequenceReference",
+          "refgetAccession": "SQ.IIB53T8CNeJJdUqzn9V_JnRtQadwWCbl"
+        },
+        "type": "SequenceLocation"
+      },
+      "state": {
+        "sequence": "T",
+        "type": "LiteralSequenceExpression"
+      },
+      "type": "Allele"
+    },
+    "{\"location\":\"wIlaGykfwHIpPY2Fcxtbx4TINbbODFVz\",\"state\":{\"sequence\":\"T\",\"type\":\"LiteralSequenceExpression\"},\"type\":\"Allele\"}",
+    "ga4gh:VA.0AePZIWZUNsUlQTamyLrjm2HWUw2opLt"
+  ],
+  [
+    {
+      "id": "ga4gh:VA.LK_4rOVxyEwrEpaOVd-BDFV0ocbO5vgV",
+      "type": "Allele",
+      "digest": "LK_4rOVxyEwrEpaOVd-BDFV0ocbO5vgV",
+      "location": {
+        "id": "ga4gh:SL.nA5-KovovkH-5p3LF1657nkkeWFwrInI",
+        "type": "SequenceLocation",
+        "digest": "nA5-KovovkH-5p3LF1657nkkeWFwrInI",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "refgetAccession": "SQ.aUiQCzCPZ2d0csHbMSbh2NzInhonSXwI"
+        },
+        "start": 80656509,
+        "end": 80656510
+      },
+      "state": { "type": "LiteralSequenceExpression", "sequence": "TT" }
+    },
+    "{\"location\":\"nA5-KovovkH-5p3LF1657nkkeWFwrInI\",\"state\":{\"sequence\":\"TT\",\"type\":\"LiteralSequenceExpression\"},\"type\":\"Allele\"}",
+    "ga4gh:VA.LK_4rOVxyEwrEpaOVd-BDFV0ocbO5vgV"
+  ],
+  [
+    {
+      "type": "Allele",
+      "expressions": [
+        {
+          "syntax": "spdi",
+          "value": "NC_000001.11:40819438:CTCCTCCT:CTCCTCCTCCT"
+        }
+      ],
+      "location": {
+        "type": "SequenceLocation",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "refgetAccession": "SQ.Ya6Rs7DHhDeg7YaOSg1EoNi3U_nQ9SvO",
+          "residueAlphabet": "na",
+          "id": "NC_000001.11"
+        },
+        "start": 40819438,
+        "end": 40819446
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 11,
+        "repeatSubunitLength": 3
+      }
+    },
+    "{\"location\":\"nQGBuvRQOLEboA5TYtcz975fp_GulxbZ\",\"state\":{\"length\":11,\"repeatSubunitLength\":3,\"type\":\"ReferenceLengthExpression\"},\"type\":\"Allele\"}",
+    "ga4gh:VA.Oop4kjdTtKcg1kiZjIJAAR3bp7qi4aNT"
+  ],
+  [
+    {
+      "members": [
+        {
+          "location": {
+            "end": 602,
+            "start": 601,
+            "type": "SequenceLocation"
+          },
+          "state": {
+            "sequence": "C",
+            "type": "LiteralSequenceExpression"
+          },
+          "type": "Allele"
+        },
+        {
+          "location": {
+            "end": 702,
+            "start": 701,
+            "type": "SequenceLocation"
+          },
+          "state": {
+            "sequence": "C",
+            "type": "LiteralSequenceExpression"
+          },
+          "type": "Allele"
+        }
+      ],
+      "sequenceReference": {
+        "type": "SequenceReference",
+        "refgetAccession": "SQ.S_KjnFVz-FE7M0W6yoaUDgYxLPc1jyWU",
+        "residueAlphabet": "na",
+        "id": "NC_000001.10"
+      },
+      "type": "CisPhasedBlock"
+    },
+    "{\"members\":[\"VJIUKfuj7QCxPI-bplNjh5bv2Y8nkvW7\",\"aYfm-2xhlRwkQdgcnJi8Wd0ILCuvsevm\"],\"type\":\"CisPhasedBlock\"}",
+    "ga4gh:CPB.YAWwnFF0e-T7fnuT4wRzZW4Lzg7jc-zQ"
+  ],
+  [
+    {
+      "members": [
+        {
+          "location": {
+            "end": 702,
+            "start": 701,
+            "type": "SequenceLocation"
+          },
+          "state": {
+            "sequence": "C",
+            "type": "LiteralSequenceExpression"
+          },
+          "type": "Allele"
+        },
+        {
+          "location": {
+            "end": 602,
+            "start": 601,
+            "type": "SequenceLocation"
+          },
+          "state": {
+            "sequence": "C",
+            "type": "LiteralSequenceExpression"
+          },
+          "type": "Allele"
+        }
+      ],
+      "sequenceReference": {
+        "type": "SequenceReference",
+        "refgetAccession": "SQ.S_KjnFVz-FE7M0W6yoaUDgYxLPc1jyWU",
+        "residueAlphabet": "na",
+        "id": "NC_000001.10"
+      },
+      "type": "CisPhasedBlock"
+    },
+    "{\"members\":[\"VJIUKfuj7QCxPI-bplNjh5bv2Y8nkvW7\",\"aYfm-2xhlRwkQdgcnJi8Wd0ILCuvsevm\"],\"type\":\"CisPhasedBlock\"}",
+    "ga4gh:CPB.YAWwnFF0e-T7fnuT4wRzZW4Lzg7jc-zQ"
+  ],
+  [
+    {
+      "components": [
+        {
+          "type": "TraversalBlock",
+          "orientation": "forward",
+          "component": {
+            "type": "Adjacency",
+            "linker": {
+              "type": "LiteralSequenceExpression",
+              "sequence": "GTC"
+            },
+            "adjoinedSequences": [
+              {
+                "type": "SequenceLocation",
+                "sequenceReference": {
+                  "type": "SequenceReference",
+                  "refgetAccession": "SQ.S_KjnFVz-FE7M0W6yoaUDgYxLPc1jyWU",
+                  "residueAlphabet": "na",
+                  "id": "NC_000001.10"
+                },
+                "end": 123
+              },
+              {
+                "type": "SequenceLocation",
+                "sequenceReference": {
+                  "type": "SequenceReference",
+                  "refgetAccession": "SQ.9KdcA9ZpY1Cpvxvg8bMSLYDUpsX6GDLO",
+                  "residueAlphabet": "na",
+                  "id": "NC_000002.11"
+                },
+                "start": 500
+              }
+            ]
+          }
+        },
+        {
+          "type": "TraversalBlock",
+          "orientation": "forward",
+          "component": {
+            "type": "Adjacency",
+            "adjoinedSequences": [
+              {
+                "type": "SequenceLocation",
+                "end": 15000
+              },
+              {
+                "type": "SequenceLocation",
+                "sequenceReference": {
+                  "type": "SequenceReference",
+                  "refgetAccession": "SQ.S_KjnFVz-FE7M0W6yoaUDgYxLPc1jyWU",
+                  "residueAlphabet": "na",
+                  "id": "NC_000001.10"
+                },
+                "start": 10000
+              }
+            ]
+          }
+        }
+      ],
+      "type": "DerivativeMolecule"
+    },
+    null,
+    "ga4gh:DM.wthhP9ryLEU1ueo6V25gqbSVJC8H4z-M"
+  ],
+  [
+    {
+      "components": [
+        {
+          "type": "TraversalBlock",
+          "orientation": "forward",
+          "component": {
+            "type": "Adjacency",
+            "adjoinedSequences": [
+              {
+                "type": "SequenceLocation",
+                "end": 15000
+              },
+              {
+                "type": "SequenceLocation",
+                "sequenceReference": {
+                  "type": "SequenceReference",
+                  "refgetAccession": "SQ.S_KjnFVz-FE7M0W6yoaUDgYxLPc1jyWU",
+                  "residueAlphabet": "na",
+                  "id": "NC_000001.10"
+                },
+                "start": 10000
+              }
+            ]
+          }
+        },
+        {
+          "type": "TraversalBlock",
+          "orientation": "forward",
+          "component": {
+            "type": "Adjacency",
+            "linker": {
+              "type": "LiteralSequenceExpression",
+              "sequence": "GTC"
+            },
+            "adjoinedSequences": [
+              {
+                "type": "SequenceLocation",
+                "sequenceReference": {
+                  "type": "SequenceReference",
+                  "refgetAccession": "SQ.S_KjnFVz-FE7M0W6yoaUDgYxLPc1jyWU",
+                  "residueAlphabet": "na",
+                  "id": "NC_000001.10"
+                },
+                "end": 123
+              },
+              {
+                "type": "SequenceLocation",
+                "sequenceReference": {
+                  "type": "SequenceReference",
+                  "refgetAccession": "SQ.9KdcA9ZpY1Cpvxvg8bMSLYDUpsX6GDLO",
+                  "residueAlphabet": "na",
+                  "id": "NC_000002.11"
+                },
+                "start": 500
+              }
+            ]
+          }
+        }
+      ],
+      "type": "DerivativeMolecule"
+    },
+    null,
+    "ga4gh:DM.NWTt9cZmyKf_tYn9vSJ-8PsAA-xChO4a"
+  ],
+  [
+    {
+      "location": {
+        "end": 44908822,
+        "start": 44908821,
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "refgetAccession": "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul"
+        },
+        "type": "SequenceLocation"
+      },
+      "type": "Terminus"
+    },
+    "{\"location\":\"4t6JnYWqHwYw9WzBT_lmWBb3tLQNalkT\",\"type\":\"Terminus\"}",
+    "ga4gh:TM.8xpg7Q826fQJJ_6rImuqufhTXj0mh5gV"
+  ],
+  [
+    {
+      "copies": [3, null],
+      "location": {
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "refgetAccession": "SQ.jdEWLvLvT8827O59m1Agh5H3n6kTzBsJ"
+        },
+        "end": 44909393,
+        "start": 44905795,
+        "type": "SequenceLocation"
+      },
+      "type": "CopyNumberCount"
+    },
+    "{\"copies\":[3,null],\"location\":\"d9h3FkfTWFkJSH56L1A26y-N2oq_SSuB\",\"type\":\"CopyNumberCount\"}",
+    "ga4gh:CN.ezEUXykQvIhX8jHADILwC9f8k-jp8tZC"
+  ],
+  [
+    {
+      "copyChange": "low-level gain",
+      "location": {
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "refgetAccession": "SQ.jdEWLvLvT8827O59m1Agh5H3n6kTzBsJ"
+        },
+        "end": 44909393,
+        "start": 44905795,
+        "type": "SequenceLocation"
+      },
+      "type": "CopyNumberChange"
+    },
+    "{\"copyChange\":\"low-level gain\",\"location\":\"d9h3FkfTWFkJSH56L1A26y-N2oq_SSuB\",\"type\":\"CopyNumberChange\"}",
+    "ga4gh:CX._rPTdFeOE9elAozZsakJGTqCvlaiEyr6"
+  ],
+  [
+    {
+      "type": "RelativeSequenceLocation",
+      "baseSequenceLocation": "example:base",
+      "mappedSequenceLocation": {
+        "type": "SequenceOffsetLocation",
+        "anchor": 12,
+        "anchorOrientation": "left",
+        "offsetEnd": 2,
+        "sequenceReference": "example:ref"
+      }
+    },
+    "{\"baseSequenceLocation\":\"example:base\",\"mappedSequenceLocation\":{\"anchor\":12,\"anchorOrientation\":\"left\",\"offsetEnd\":2,\"offsetStart\":null,\"sequenceReference\":\"example:ref\",\"type\":\"SequenceOffsetLocation\"},\"type\":\"RelativeSequenceLocation\"}",
+    "ga4gh:RSL.QIBLINOdszZTDyivxR78BSun_ZS4omEW"
+  ],
+  [
+    {
+      "type": "RelativeAllele",
+      "relativeLocation": "ga4gh:RSL.QIBLINOdszZTDyivxR78BSun_ZS4omEW",
+      "baseState": {
+        "type": "LengthExpression",
+        "length": 3
+      },
+      "mappedState": {
+        "type": "LengthExpression",
+        "length": 4
+      }
+    },
+    "{\"baseState\":{\"length\":3,\"type\":\"LengthExpression\"},\"mappedState\":{\"length\":4,\"type\":\"LengthExpression\"},\"relativeLocation\":\"QIBLINOdszZTDyivxR78BSun_ZS4omEW\",\"type\":\"RelativeAllele\"}",
+    "ga4gh:RA.VOkvd4vTni_auR1PUGe1RB0szXtHEwNM"
+  ]
+]
