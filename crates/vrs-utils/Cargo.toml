@@ -8,6 +8,7 @@ description = "Translation utilities for GA4GH VRS"
 vrs = { path = "../vrs" }
 regex = "1"
 thiserror = "2"
+noodles-vcf = "0.99.0"
 
 [dev-dependencies]
 serde_json = "1"

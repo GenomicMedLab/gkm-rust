@@ -1,4 +1,5 @@
 mod aliases;
+mod annotate;
 mod fetch;
 
 use std::{
@@ -21,6 +22,23 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Add VRS_Allele_IDs to a VCF, preserving allele order.
+    AnnotateVcf {
+        /// Plain or gzip/BGZF VCF, or - for stdin.
+        input: PathBuf,
+        /// Use .gz or .bgz for BGZF output, or - for plain stdout.
+        #[arg(short, long, default_value = "-")]
+        output: PathBuf,
+        /// Only annotate ALT alleles.
+        #[arg(long)]
+        skip_ref: bool,
+        /// Assembly namespace for chromosome aliases.
+        #[arg(long, default_value = "GRCh38")]
+        assembly: String,
+        /// Local Refget store (default ~/.cache/vrs/refget).
+        #[arg(long, value_name = "DIR")]
+        store: Option<PathBuf>,
+    },
     /// Translate a gnomAD expression into a normalized VRS Allele as JSON.
     Translate {
         /// CHROM-POS-REF-ALT, e.g. 19-44908822-C-T.
@@ -89,6 +107,19 @@ fn run(cli: Cli, mut output: impl Write) -> Result<(), Box<dyn std::error::Error
             .ok_or("could not determine home directory, specify --store DIR")
     };
     match cli.command {
+        Command::AnnotateVcf {
+            input,
+            output: dest,
+            skip_ref,
+            assembly,
+            store,
+        } => {
+            let provider = open_data_proxy(&store_path(store)?)?;
+            let mut annotator = vrs_utils::annotator::VcfAnnotator::new(provider.as_ref());
+            annotator.assembly = &assembly;
+            annotator.include_ref = !skip_ref;
+            annotate::run(&annotator, &input, &dest, &mut output)?;
+        }
         Command::Translate {
             expression,
             assembly,
