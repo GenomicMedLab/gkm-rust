@@ -4,3 +4,5 @@ pub mod dataproxy;
 pub mod identifiers;
 pub mod models;
 pub use identifiers::{ga4gh_digest, ga4gh_identify, ga4gh_serialize};
+pub mod normalize;
+pub use normalize::normalize;

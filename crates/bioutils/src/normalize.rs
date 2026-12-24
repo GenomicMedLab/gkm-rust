@@ -220,21 +220,36 @@ fn roll<'a>(
     alleles: &[Vec<char>],
     from_right: bool,
 ) -> usize {
-    flank
-        .enumerate()
-        .take_while(|&(distance, residue)| {
-            alleles
-                .iter()
-                .filter(|allele| !allele.is_empty())
-                .all(|allele| {
-                    let offset = distance % allele.len();
-                    let index = if from_right {
-                        allele.len() - 1 - offset
-                    } else {
-                        offset
-                    };
-                    allele[index] == *residue
-                })
-        })
-        .count()
+    let Ok(distance) = try_roll(
+        flank.copied().map(Ok::<_, std::convert::Infallible>),
+        alleles,
+        from_right,
+    );
+    distance
+}
+
+/// Count matching flank residues, stopping at the first mismatch or provider error.
+/// Supply the flank nearest-first and set `from_right` for the left flank.
+pub fn try_roll<E>(
+    flank: impl Iterator<Item = Result<char, E>>,
+    alleles: &[Vec<char>],
+    from_right: bool,
+) -> Result<usize, E> {
+    let mut distance = 0;
+    for residue in flank {
+        let residue = residue?;
+        if !alleles.iter().filter(|a| !a.is_empty()).all(|allele| {
+            let offset = distance % allele.len();
+            let index = if from_right {
+                allele.len() - 1 - offset
+            } else {
+                offset
+            };
+            allele[index] == residue
+        }) {
+            break;
+        }
+        distance += 1;
+    }
+    Ok(distance)
 }

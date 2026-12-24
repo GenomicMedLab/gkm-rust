@@ -9,6 +9,7 @@ refget = ["dep:gtars-refget"]
 
 
 [dependencies]
+bioutils = { path = "../bioutils" }
 gkm-core = { path = "../gkm-core" }
 gtars-refget = { version = "0.12", optional = true }
 regex = "1"
