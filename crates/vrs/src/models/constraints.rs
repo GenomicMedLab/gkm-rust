@@ -47,14 +47,26 @@ macro_rules! scalar {
     };
 }
 
-scalar!(/// A VRS digest string.
-    Digest, r"^[0-9A-Za-z_-]{32}$");
-scalar!(/// A refget accession matching the checked-in schema pattern.
-    RefgetAccession, r"^SQ.[0-9A-Za-z_-]{32}$");
-scalar!(/// A string matching the schema's unanchored residue pattern.
-    Residue, r"[A-Z*\-]");
-scalar!(/// A sequence string in the VRS residue alphabet.
-    SequenceString, r"^[A-Z*\-]*$");
+scalar!(
+    /// A VRS digest string.
+    Digest,
+    r"^[0-9A-Za-z_-]{32}$"
+);
+scalar!(
+    /// A refget accession matching the checked-in schema pattern.
+    RefgetAccession,
+    r"^SQ.[0-9A-Za-z_-]{32}$"
+);
+scalar!(
+    /// A string matching the schema's unanchored residue pattern.
+    Residue,
+    r"[A-Z*\-]"
+);
+scalar!(
+    /// A sequence string in the VRS residue alphabet.
+    SequenceString,
+    r"^[A-Z*\-]*$"
+);
 
 /// An ordered collection with at least two elements.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]

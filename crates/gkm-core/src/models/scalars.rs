@@ -37,19 +37,27 @@ macro_rules! scalar {
 
 scalar!(
     /// A nonempty code with single ASCII spaces between words.
-    Code, valid_code, "invalid code whitespace"
+    Code,
+    valid_code,
+    "invalid code whitespace"
 );
 scalar!(
     /// An absolute or relative IRI reference.
-    IriReference, valid_iri, "invalid IRI reference"
+    IriReference,
+    valid_iri,
+    "invalid IRI reference"
 );
 scalar!(
     /// A calendar date in YYYY-MM-DD form.
-    Date, valid_date, "invalid calendar date"
+    Date,
+    valid_date,
+    "invalid calendar date"
 );
 scalar!(
     /// An RFC 3339 date-time with its original offset and spelling.
-    DateTime, valid_datetime, "invalid RFC 3339 date-time"
+    DateTime,
+    valid_datetime,
+    "invalid RFC 3339 date-time"
 );
 
 fn valid_code(value: &str) -> bool {

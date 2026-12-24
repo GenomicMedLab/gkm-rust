@@ -146,6 +146,10 @@ enum ConceptSetType {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
+#[expect(
+    clippy::large_enum_variant,
+    reason = "Boxing MappableConcept would change the public constructor"
+)]
 pub enum ConceptMember {
     ConceptSet(ConceptSet),
     MappableConcept(MappableConcept),
