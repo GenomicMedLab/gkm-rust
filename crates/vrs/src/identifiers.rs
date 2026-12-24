@@ -80,7 +80,7 @@ fn sorted_members(block: &CisPhasedBlock) -> Vec<String> {
     members
 }
 
-fn reference(iri: &IriReference) -> &str {
+pub(crate) fn reference(iri: &IriReference) -> &str {
     let s = iri.as_str();
     if let Some((prefix, digest)) = s.strip_prefix("ga4gh:").and_then(|id| id.split_once('.'))
         && !prefix.is_empty()

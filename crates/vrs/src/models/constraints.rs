@@ -113,6 +113,13 @@ impl<'de, T: Deserialize<'de>> Deserialize<'de> for AtLeastTwo<T> {
 pub struct AdjoinedLocation(Location);
 
 impl AdjoinedLocation {
+    pub(crate) fn relative_mut(&mut self) -> Option<&mut RelativeSequenceLocation> {
+        match &mut self.0 {
+            Location::RelativeSequenceLocation(loc) => Some(loc),
+            Location::SequenceLocation(_) => None,
+        }
+    }
+
     pub fn as_location(&self) -> &Location {
         &self.0
     }
