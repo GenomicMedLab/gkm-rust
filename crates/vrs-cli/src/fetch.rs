@@ -94,6 +94,9 @@ fn import(path: &Path, id: &str, mut fasta: impl BufRead) -> Result<String> {
     let mut store = RefgetStore::on_disk(path)?;
     store.add_sequence_record(record, false)?;
     store.add_sequence_alias("refseq", id, digest)?;
+    for assembly in ["GRCh37", "GRCh38"] {
+        crate::aliases::register(&mut store, assembly, id, digest)?;
+    }
     store.write()?;
     Ok(format!("ga4gh:SQ.{digest}"))
 }
@@ -118,6 +121,29 @@ mod tests {
             assert_eq!(proxy.get_sequence(key, None, None).unwrap(), "ACGTNN");
         }
         assert_eq!(proxy.get_length("refseq:NM_2.1").unwrap(), 7);
+    }
+
+    #[test]
+    fn registers_matching_assembly_versions() {
+        let dir = tempfile::tempdir().unwrap();
+        for (ac, seq) in [
+            ("NC_000019.9", "AC"),
+            ("NC_000019.10", "GT"),
+            ("NC_012920.1", "AAAA"),
+        ] {
+            import(dir.path(), ac, format!(">{ac}\n{seq}\n").as_bytes()).unwrap();
+        }
+        let proxy =
+            RefgetDataProxy::new(RefgetStore::open_local(dir.path()).unwrap().into_readonly());
+        for (key, seq) in [
+            ("GRCh37:19", "AC"),
+            ("GRCh38:19", "GT"),
+            ("GRCh38:chr19", "GT"),
+            ("GRCh38:MT", "AAAA"),
+            ("GRCh38:chrM", "AAAA"),
+        ] {
+            assert_eq!(proxy.get_sequence(key, None, None).unwrap(), seq);
+        }
     }
 
     #[test]

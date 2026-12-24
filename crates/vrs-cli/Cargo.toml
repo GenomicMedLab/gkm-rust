@@ -9,6 +9,7 @@ name = "vrs"
 path = "src/main.rs"
 
 [dependencies]
+bioutils = { path = "../bioutils" }
 ureq = "2.12"
 clap = { version = "4", features = ["derive"] }
 gtars-refget = "0.12"

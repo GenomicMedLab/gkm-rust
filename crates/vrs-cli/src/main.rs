@@ -1,3 +1,4 @@
+mod aliases;
 mod fetch;
 
 use std::{
@@ -32,6 +33,7 @@ enum Command {
 #[derive(Subcommand)]
 enum Lookup {
     /// Download one versioned nucleotide RefSeq accession from NCBI and print its GA4GH ID.
+    /// Register matching GRCh37 and GRCh38 chromosome aliases automatically.
     Fetch {
         accession: String,
         /// Hide download progress while keeping the GA4GH ID and errors visible.

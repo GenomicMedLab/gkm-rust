@@ -1269,11 +1269,22 @@ dependencies = [
 name = "vrs-cli"
 version = "0.1.0"
 dependencies = [
+ "bioutils",
  "clap",
  "gtars-refget",
  "indicatif",
  "tempfile",
  "ureq 2.12.1",
+ "vrs",
+]
+
+[[package]]
+name = "vrs-utils"
+version = "0.1.0"
+dependencies = [
+ "regex",
+ "serde_json",
+ "thiserror",
  "vrs",
 ]
 
