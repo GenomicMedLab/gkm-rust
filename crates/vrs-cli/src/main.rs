@@ -93,11 +93,11 @@ enum Lookup {
     },
 }
 
-fn open_data_proxy(store_dir: &Path) -> Result<Box<dyn DataProxy>, DataProxyError> {
+fn open_data_proxy(store_dir: &Path) -> Result<RefgetDataProxy, DataProxyError> {
     let store = RefgetStore::open_local(store_dir).map_err(|error| DataProxyError::Backend {
         source: error.into_boxed_dyn_error(),
     })?;
-    Ok(Box::new(RefgetDataProxy::new(store.into_readonly())))
+    Ok(RefgetDataProxy::new(store.into_readonly()))
 }
 
 fn run(cli: Cli, mut output: impl Write) -> Result<(), Box<dyn std::error::Error>> {
@@ -114,8 +114,8 @@ fn run(cli: Cli, mut output: impl Write) -> Result<(), Box<dyn std::error::Error
             assembly,
             store,
         } => {
-            let provider = open_data_proxy(&store_path(store)?)?;
-            let mut annotator = vrs_utils::annotator::VcfAnnotator::new(provider.as_ref());
+            let provider = open_data_proxy(&store_path(store)?)?.with_window_cache(64 * 1024);
+            let mut annotator = vrs_utils::annotator::VcfAnnotator::new(&provider);
             annotator.assembly = &assembly;
             annotator.include_ref = !skip_ref;
             annotate::run(&annotator, &input, &dest, &mut output)?;
@@ -126,7 +126,7 @@ fn run(cli: Cli, mut output: impl Write) -> Result<(), Box<dyn std::error::Error
             store,
         } => {
             let provider = open_data_proxy(&store_path(store)?)?;
-            let mut translator = AlleleTranslator::new(provider.as_ref());
+            let mut translator = AlleleTranslator::new(&provider);
             translator.assembly = &assembly;
             let allele = translator.from_gnomad(&expression)?;
             serde_json::to_writer_pretty(&mut output, &allele)?;
