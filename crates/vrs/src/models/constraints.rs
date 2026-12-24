@@ -66,6 +66,10 @@ impl<T> AtLeastTwo<T> {
         &self.0
     }
 
+    pub(crate) fn as_mut_slice(&mut self) -> &mut [T] {
+        &mut self.0
+    }
+
     pub fn into_vec(self) -> Vec<T> {
         self.0
     }

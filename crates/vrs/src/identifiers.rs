@@ -67,16 +67,15 @@ model!(DerivativeMolecule, "DM"; x => {
 });
 model!(CisPhasedBlock, "CPB"; x => {"members": sorted_members(x)});
 
+pub(crate) fn member_key(member: &AlleleOrIri) -> String {
+    match member {
+        AlleleOrIri::Allele(a) => ga4gh_digest(a.as_ref()),
+        AlleleOrIri::IriReference(iri) => reference(iri).to_owned(),
+    }
+}
+
 fn sorted_members(block: &CisPhasedBlock) -> Vec<String> {
-    let mut members: Vec<_> = block
-        .members
-        .as_slice()
-        .iter()
-        .map(|member| match member {
-            AlleleOrIri::Allele(a) => ga4gh_digest(a.as_ref()),
-            AlleleOrIri::IriReference(iri) => reference(iri).to_owned(),
-        })
-        .collect();
+    let mut members: Vec<_> = block.members.as_slice().iter().map(member_key).collect();
     members.sort_unstable();
     members
 }

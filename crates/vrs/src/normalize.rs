@@ -1,4 +1,4 @@
-//! Fully justified normalization of literal VRS alleles.
+//! Fully justified allele normalization and cis-phased block ordering.
 
 use crate::{
     dataproxy::{DataProxy, DataProxyError},
@@ -26,10 +26,11 @@ use bioutils::normalize as bio;
 #[derive(Debug)]
 #[non_exhaustive]
 pub enum NormalizationError {
-    NotImplemented,
     MissingProvider,
     InvalidPosition,
     InvalidSequence,
+    InvalidRepeatLength,
+    SequenceTooLong,
     Provider(DataProxyError),
     Normalization(bio::NormalizationError),
 }
@@ -43,11 +44,14 @@ impl From<DataProxyError> for NormalizationError {
 impl fmt::Display for NormalizationError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::NotImplemented => f.write_str("VRS normalization branch is not implemented"),
             Self::MissingProvider => {
                 f.write_str("allele normalization requires a sequence provider")
             }
             Self::InvalidPosition => f.write_str("invalid or missing allele coordinates"),
+            Self::InvalidRepeatLength => {
+                f.write_str("repeat length must be positive and fit within the reference")
+            }
+            Self::SequenceTooLong => f.write_str("alternate sequence is too long"),
             Self::InvalidSequence => f.write_str("invalid or truncated reference sequence"),
             Self::Provider(e) => e.fmt(f),
             Self::Normalization(e) => e.fmt(f),
@@ -64,7 +68,8 @@ impl Error for NormalizationError {
     }
 }
 
-/// Normalize a copy. RLE creation and cis-phased blocks are not yet supported.
+/// Normalize a copy. Existing reference-length expressions pass through unchanged.
+/// Cis-phased blocks are sorted by member digest without normalizing their alleles.
 pub fn normalize(
     variation: &Variation,
     data_proxy: Option<&dyn DataProxy>,
@@ -73,32 +78,73 @@ pub fn normalize(
     let mut result = variation.clone();
     match &mut result {
         Variation::Allele(a) => normalize_allele(a, data_proxy, options)?,
-        Variation::CisPhasedBlock(block) => normalize_cis_phased_block(block)?,
+        Variation::CisPhasedBlock(block) => normalize_cis_phased_block(block),
         _ => {}
     }
     Ok(result)
 }
 
-fn normalize_cis_phased_block(_block: &mut CisPhasedBlock) -> Result<(), NormalizationError> {
-    Err(NormalizationError::NotImplemented)
+fn normalize_cis_phased_block(block: &mut CisPhasedBlock) {
+    block
+        .members
+        .as_mut_slice()
+        .sort_by_cached_key(crate::identifiers::member_key);
 }
 
 fn define_rle_allele(
-    _allele: &mut Allele,
-    _sequence: &str,
-    _period: usize,
-    _options: NormalizationOptions,
+    allele: &mut Allele,
+    alternate: &str,
+    period: usize,
+    options: NormalizationOptions,
 ) -> Result<(), NormalizationError> {
-    Err(NormalizationError::NotImplemented)
+    // VRS sequence strings are ASCII, so byte lengths count residues.
+    let include = options
+        .rle_seq_limit
+        .is_none_or(|limit| limit != 0 && alternate.len() <= limit);
+    let sequence = include
+        .then(|| alternate.parse())
+        .transpose()
+        .map_err(|_| NormalizationError::InvalidSequence)?;
+    let expression = ReferenceLengthExpression {
+        length: IntegerOrRange::Integer(alternate.len() as i64),
+        repeat_subunit_length: period as i64,
+        sequence,
+        id: None,
+        name: None,
+        description: None,
+        aliases: None,
+        extensions: None,
+    };
+    allele.state = SequenceExpression::ReferenceLengthExpression(Box::new(expression));
+    Ok(())
 }
 
-/// Expand a reference repeat to the alternate length (pending).
+/// Repeat the first subunit of a VRS reference sequence, including a partial
+/// final copy if necessary. An empty identity allele has no repeat unit.
 pub fn denormalize_reference_length_expression(
-    _ref_seq: &str,
-    _repeat_subunit_length: usize,
-    _alt_length: usize,
+    ref_seq: &str,
+    repeat_subunit_length: usize,
+    alt_length: usize,
 ) -> Result<String, NormalizationError> {
-    Err(NormalizationError::NotImplemented)
+    if ref_seq.is_empty() && repeat_subunit_length == 0 && alt_length == 0 {
+        return Ok(String::new());
+    }
+    if repeat_subunit_length == 0 || repeat_subunit_length > ref_seq.len() {
+        return Err(NormalizationError::InvalidRepeatLength);
+    }
+    if !ref_seq.is_ascii() {
+        return Err(NormalizationError::InvalidSequence);
+    }
+    let unit = &ref_seq[..repeat_subunit_length];
+    let mut result = String::new();
+    result
+        .try_reserve_exact(alt_length)
+        .map_err(|_| NormalizationError::SequenceTooLong)?;
+    for _ in 0..alt_length / repeat_subunit_length {
+        result.push_str(unit);
+    }
+    result.push_str(&unit[..alt_length % repeat_subunit_length]);
+    Ok(result)
 }
 
 // Keep the endpoint's original shape when moving its known coordinate.
@@ -288,5 +334,64 @@ mod tests {
             err.source().unwrap().downcast_ref::<DataProxyError>(),
             Some(DataProxyError::InvalidLocation(_))
         ));
+    }
+
+    #[test]
+    fn rle_sequence_limits_and_pass_through() {
+        for (limit, expected) in [
+            (None, Some("ACGT")),
+            (Some(4), Some("ACGT")),
+            (Some(3), None),
+            (Some(0), None),
+        ] {
+            let options = NormalizationOptions {
+                rle_seq_limit: limit,
+            };
+            let result = normalize(&input(0, 4, "ACGT"), Some(&Reference), options).unwrap();
+            let value = to_value(&result).unwrap();
+            assert_eq!(value["state"]["type"], "ReferenceLengthExpression");
+            assert_eq!(value["state"]["sequence"].as_str(), expected);
+            assert_eq!(normalize(&result, None, options).unwrap(), result);
+        }
+    }
+
+    #[test]
+    fn expand_reference_repeat() {
+        let expand = denormalize_reference_length_expression;
+        assert_eq!(expand("ACGT", 4, 10).unwrap(), "ACGTACGTAC");
+        assert_eq!(expand("ACGT", 2, 4).unwrap(), "ACAC");
+        assert_eq!(expand("ACGT", 4, 0).unwrap(), "");
+        assert_eq!(expand("", 0, 0).unwrap(), "");
+        assert!(expand("ACGT", 0, 1).is_err());
+        assert!(expand("ACGT", 5, 1).is_err());
+        assert!(expand("A", 1, usize::MAX).is_err());
+    }
+
+    #[test]
+    fn block_orders_members_without_normalizing_them() {
+        let a = input(0, 1, "T");
+        let b = input(1, 2, "G");
+        let (first, last) = if crate::ga4gh_digest(&a) < crate::ga4gh_digest(&b) {
+            (a, b)
+        } else {
+            (b, a)
+        };
+        let iri = crate::ga4gh_identify(&first);
+        let block = |members| -> Variation {
+            from_value(json!({"type":"CisPhasedBlock","name":"sample","members":members})).unwrap()
+        };
+        let original = block(json!([last, iri, first]));
+        let normalized = normalize(&original, None, Default::default()).unwrap();
+        // Equal keys retain input order, including a reference to an embedded allele.
+        assert_eq!(normalized, block(json!([iri, first, last])));
+        assert_eq!(original, block(json!([last, iri, first])));
+        assert_eq!(
+            crate::ga4gh_identify(&normalized),
+            crate::ga4gh_identify(&original)
+        );
+        assert_eq!(
+            normalize(&normalized, None, Default::default()).unwrap(),
+            normalized
+        );
     }
 }
