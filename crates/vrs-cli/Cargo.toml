@@ -9,6 +9,8 @@ name = "vrs"
 path = "src/main.rs"
 
 [dependencies]
+vrs-utils = { path = "../vrs-utils" }
+serde_json = "1"
 bioutils = { path = "../bioutils" }
 ureq = "2.12"
 clap = { version = "4", features = ["derive"] }

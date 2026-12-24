@@ -1273,9 +1273,11 @@ dependencies = [
  "clap",
  "gtars-refget",
  "indicatif",
+ "serde_json",
  "tempfile",
  "ureq 2.12.1",
  "vrs",
+ "vrs-utils",
 ]
 
 [[package]]

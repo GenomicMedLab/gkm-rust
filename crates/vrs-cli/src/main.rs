@@ -10,6 +10,7 @@ use std::{
 use clap::{Parser, Subcommand};
 use gtars_refget::store::RefgetStore;
 use vrs::dataproxy::{DataProxy, DataProxyError, refget::RefgetDataProxy};
+use vrs_utils::translator::AlleleTranslator;
 
 #[derive(Parser)]
 #[command(about = "Command-line tools for GA4GH VRS")]
@@ -20,6 +21,17 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Translate a gnomAD expression into a normalized VRS Allele as JSON.
+    Translate {
+        /// CHROM-POS-REF-ALT, e.g. 19-44908822-C-T.
+        expression: String,
+        /// Assembly namespace for chromosome aliases.
+        #[arg(long, default_value = "GRCh38")]
+        assembly: String,
+        /// Local Refget store (default ~/.cache/vrs/refget).
+        #[arg(long, value_name = "DIR")]
+        store: Option<PathBuf>,
+    },
     /// Fetch or query sequences in a Refget store.
     Dataproxy {
         /// Local Refget store (default ~/.cache/vrs/refget). Fetch creates it if missing.
@@ -71,11 +83,26 @@ fn open_data_proxy(store_dir: &Path) -> Result<Box<dyn DataProxy>, DataProxyErro
 }
 
 fn run(cli: Cli, mut output: impl Write) -> Result<(), Box<dyn std::error::Error>> {
+    let store_path = |store: Option<PathBuf>| {
+        store
+            .or_else(|| std::env::home_dir().map(|home| home.join(".cache/vrs/refget")))
+            .ok_or("could not determine home directory, specify --store DIR")
+    };
     match cli.command {
+        Command::Translate {
+            expression,
+            assembly,
+            store,
+        } => {
+            let provider = open_data_proxy(&store_path(store)?)?;
+            let mut translator = AlleleTranslator::new(provider.as_ref());
+            translator.assembly = &assembly;
+            let allele = translator.from_gnomad(&expression)?;
+            serde_json::to_writer_pretty(&mut output, &allele)?;
+            writeln!(output)?;
+        }
         Command::Dataproxy { store, lookup } => {
-            let store = store
-                .or_else(|| std::env::home_dir().map(|home| home.join(".cache/vrs/refget")))
-                .ok_or("could not determine home directory, specify --store DIR")?;
+            let store = store_path(store)?;
             let provider = || open_data_proxy(&store);
             match lookup {
                 Lookup::Fetch { accession, quiet } => {
