@@ -2,6 +2,9 @@
 
 This workspace ports the Python Genomic Knowledge Models (GKM) libraries to Rust.
 
+Everything is very WIP, but results are promising; the first pass at VCF annotation 
+achieves a ~50x speedup over comparable Python functions.
+
 ## Getting started
 
 Install stable Rust and Cargo with [rustup](https://rustup.rs/). From the
@@ -12,28 +15,27 @@ cargo build --release --locked -p vrs-cli
 ./target/release/vrs --help
 ```
 
-## Translate a variant
+## Example: Translate a variant
 
 Translation and annotation require local reference sequences. The following
 example downloads GRCh38 chromosome 19 from NCBI into the default Refget
 store at `~/.cache/vrs/refget`, then prints a normalized VRS Allele as JSON.
 
 ```sh
-./target/release/vrs dataproxy fetch NC_000019.10
 ./target/release/vrs translate 19-44908822-C-T --assembly GRCh38
 ```
 
-## Annotate a VCF
+## Example: Annotate a VCF
 
 Fetch the reference sequence for each chromosome in your input file first.
 For a GRCh38 chromosome 19 VCF, reuse the sequence from the example above.
 
 ```sh
+./target/release/vrs dataproxy fetch NC_000019.10
 ./target/release/vrs annotate-vcf chr19.vcf.gz --assembly GRCh38 -o annotated.vcf.gz
 ```
 
-The CLI adds `VRS_Allele_IDs` to the INFO field. Use `--skip-ref` to annotate
-only alternate alleles.
+The CLI adds `VRS_Allele_IDs` to the INFO field.
 
 ## Workspace
 
