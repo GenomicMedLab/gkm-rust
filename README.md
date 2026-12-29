@@ -1,12 +1,6 @@
 # Genomic Knowledge Models in Rust
 
-This workspace ports the Python Genomic Knowledge Models (GKM) libraries to
-Rust. The current focus is the GA4GH Variation Representation Specification
-(VRS), with a goal of matching the Python libraries' outputs.
-
-The `vrs` command-line tool translates gnomAD variant expressions into
-normalized VRS Alleles, annotates VCF files with VRS identifiers, and manages
-local reference sequences.
+This workspace ports the Python Genomic Knowledge Models (GKM) libraries to Rust.
 
 ## Getting started
 
