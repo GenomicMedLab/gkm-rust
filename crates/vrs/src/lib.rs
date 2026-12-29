@@ -1,4 +1,7 @@
-//! Validated models for GA4GH Variant Representation Specification 2.0.1.
+//! Validated models for GA4GH VRS.
+
+/// Version of the VRS specification targeted by this crate.
+pub const SPEC_VERSION: &str = "2.1.1";
 
 pub mod dataproxy;
 pub mod enderef;

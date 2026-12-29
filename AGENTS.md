@@ -19,3 +19,10 @@ benchmark in a central repository using YAML or JSON fixtures.
   how to describe categories of genetic variants.
 - **Variant Annotation Specification (VA-Spec)** defines how to describe
   clinical and experimental genomic knowledge.
+
+## Schema conformance
+
+Use the pinned submodules in `schemas/` for schema conformance tests.
+Run `git submodule update --init` before testing. Read the upstream manifests
+through `gkm-test-utils` and register definitions in each crate's schema test.
+Keep Python parity fixtures separate and document any differences in behavior.

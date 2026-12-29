@@ -64,6 +64,40 @@ The `vrs-cli` crate incorporates commands from the above into a central access p
 
 ## Development
 
+### Schema conformance
+
+Ordinary builds need no schema checkout. Before running tests, initialize
+the direct submodules from the repository root. Repeat after pulling changes
+to the pins.
+
+```sh
+git submodule update --init
+cargo test --locked -p gkm-core -p vrs --test schema
+```
+
+The private `gkm-test-utils` crate reads the upstream YAML test manifests
+and examples from `schemas/gkm-core` (1.3.0) and `schemas/vrs` (2.1.1).
+Each model crate maps definitions to Rust types and checks whether
+deserialization accepts or rejects each example. Passing these examples
+doesn't establish full specification coverage or Python output parity.
+
+GKM-Core 1.3.0 examples include typed MappableConcept objects with aliases
+and descriptions, and ConceptSet objects with conceptSetType and IRI
+members. Rust accepts these additional inputs while preserving the output
+for older inputs that omit those fields.
+
+The release tests check each checkout against the Git index and require
+the exact tag named by the crate’s `SPEC_VERSION`. For shallow clones, run
+`git submodule foreach 'git fetch --tags origin'` to fetch missing tags.
+
+To upgrade, fetch tags in the relevant submodule and check out the desired
+release. Update the crate’s `SPEC_VERSION` and stage the submodule path
+with `git add schemas/<repo>` before testing. Check VRS's GKM-Core pin for compatibility. Review manifest changes,
+update the expected counts in `gkm-test-utils` and any model mappings,
+and run the workspace checks. Update the versions here.
+
+### Workspace checks
+
 Run the same checks as CI from the repository root.
 
 ```sh
