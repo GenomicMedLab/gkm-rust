@@ -1489,6 +1489,7 @@ dependencies = [
 name = "vrs-utils"
 version = "0.1.0"
 dependencies = [
+ "bioutils",
  "noodles-vcf",
  "regex",
  "serde_json",
