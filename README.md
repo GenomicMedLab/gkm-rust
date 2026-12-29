@@ -66,12 +66,13 @@ The `vrs-cli` crate incorporates commands from the above into a central access p
 
 ### Schema conformance
 
-Ordinary builds need no schema checkout. Before running tests, initialize
-the direct submodules from the repository root. Repeat after pulling changes
-to the pins.
+Ordinary builds need no schema checkout. From the repository root, run the
+first command once after cloning and again after pulling changed pins. It
+checks out the commits recorded by this repository. For routine testing,
+run only the second command. Avoid `--remote`, which follows upstream branches.
 
 ```sh
-git submodule update --init
+git submodule update --init --checkout -- schemas/gkm-core schemas/vrs
 cargo test --locked -p gkm-core -p vrs --test schema
 ```
 
@@ -81,20 +82,50 @@ Each model crate maps definitions to Rust types and checks whether
 deserialization accepts or rejects each example. Passing these examples
 doesn't establish full specification coverage or Python output parity.
 
-GKM-Core 1.3.0 examples include typed MappableConcept objects with aliases
-and descriptions, and ConceptSet objects with conceptSetType and IRI
-members. Rust accepts these additional inputs while preserving the output
-for older inputs that omit those fields.
-
 The release tests check each checkout against the Git index and require
 the exact tag named by the crate’s `SPEC_VERSION`. For shallow clones, run
 `git submodule foreach 'git fetch --tags origin'` to fetch missing tags.
 
-To upgrade, fetch tags in the relevant submodule and check out the desired
-release. Update the crate’s `SPEC_VERSION` and stage the submodule path
-with `git add schemas/<repo>` before testing. Check VRS's GKM-Core pin for compatibility. Review manifest changes,
-update the expected counts in `gkm-test-utils` and any model mappings,
-and run the workspace checks. Update the versions here.
+### Upgrading schema versions
+
+Follow these steps only for an intentional release change. Start with
+initialized submodules and a clean working tree, including both submodules.
+
+1. Select the exact upstream release. This example uses the current VRS
+   release. Replace `version` with the desired tag and use `repo=gkm-core`
+   for a Core upgrade.
+
+   ```sh
+   repo=vrs
+   version=2.1.1
+   git -C "schemas/$repo" fetch --tags origin
+   git -C "schemas/$repo" checkout --detach "refs/tags/$version"
+   ```
+
+2. Compare the GKM-Core commit required by VRS with the workspace checkout.
+
+   ```sh
+   git -C schemas/vrs rev-parse HEAD:submodules/gkm-core
+   git -C schemas/gkm-core rev-parse HEAD
+   ```
+
+   If the hashes differ, select compatible releases before continuing.
+   Repeat step 1 for the other schema as needed.
+
+3. For each changed schema, set `SPEC_VERSION` in `crates/<repo>/src/lib.rs`
+   to the exact tag and update the version listed above. Stage each pin
+   before testing because the release tests read the Git index.
+
+   ```sh
+   git add "schemas/$repo" "crates/$repo/src/lib.rs"
+   git diff --cached --submodule=short -- schemas/
+   ```
+
+4. Review upstream manifest and fixture changes. Update the expected counts
+   in `gkm-test-utils`, register new definitions in each affected crate's
+   `tests/schema.rs`, and investigate any validation differences. Run the
+   workspace checks below. Commit the pins, constants, tests, model changes,
+   and documentation together.
 
 ### Workspace checks
 
