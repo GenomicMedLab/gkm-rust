@@ -136,3 +136,15 @@ fn rust_constructors_enforce_object_constraints() {
     assert_eq!(set.concepts().len(), 2);
     assert_eq!(to_value(set).unwrap()["type"], "ConceptSet");
 }
+
+#[test]
+fn concept_set_with_typed_concept_and_reference() {
+    round_trip::<ConceptSet>(json!({
+        "type": "ConceptSet", "conceptSetType": "Gene", "membershipOperator": "OR",
+        "concepts": [
+            {"type": "MappableConcept", "name": "BRCA2", "aliases": ["FAD"], "description": "example"},
+            "https://example.org/gene"
+        ]
+    }));
+    rejects::<MappableConcept>(&[r#"{"name":"a","type":"Other"}"#]);
+}

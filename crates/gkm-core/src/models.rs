@@ -140,6 +140,11 @@ pub enum MembershipOperator {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+enum MappableConceptType {
+    MappableConcept,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 enum ConceptSetType {
     ConceptSet,
 }
@@ -151,6 +156,7 @@ enum ConceptSetType {
     reason = "Boxing MappableConcept would change the public constructor"
 )]
 pub enum ConceptMember {
+    IriReference(IriReference),
     ConceptSet(ConceptSet),
     MappableConcept(MappableConcept),
 }
@@ -159,12 +165,13 @@ object!(
     ConceptSet, ConceptSetFields, |wire: ConceptSetFields| {
         let mut set = ConceptSet::new(wire.membership_operator, wire.concepts)?;
         set.id = wire.id;
+        set.concept_set_type = wire.concept_set_type;
         set.extensions = wire.extensions;
         set.r#type = wire.r#type;
         Ok::<_, ValidationError>(set)
     };
     needed { pub membership_operator: MembershipOperator, concepts: Vec<ConceptMember> }
-    optional { pub id: String, pub extensions: Vec<Extension>, r#type: ConceptSetType }
+    optional { pub id: String, pub extensions: Vec<Extension>, r#type: ConceptSetType, pub concept_set_type: String }
 );
 
 impl ConceptSet {
@@ -182,6 +189,7 @@ impl ConceptSet {
             concepts,
             id: None,
             extensions: None,
+            concept_set_type: None,
             r#type: Some(ConceptSetType::ConceptSet),
         })
     }
@@ -195,6 +203,9 @@ object!(
     MappableConcept, MappableConceptFields, |wire: MappableConceptFields| {
         let mut concept = MappableConcept::new(wire.name, wire.primary_coding)?;
         concept.id = wire.id;
+        concept.r#type = wire.r#type;
+        concept.aliases = wire.aliases;
+        concept.description = wire.description;
         concept.extensions = wire.extensions;
         concept.concept_type = wire.concept_type;
         concept.mappings = wire.mappings;
@@ -203,6 +214,7 @@ object!(
     needed {}
     optional {
         pub id: String, pub extensions: Vec<Extension>, pub concept_type: String,
+        r#type: MappableConceptType, pub aliases: Vec<String>, pub description: String,
         name: String, primary_coding: Coding, pub mappings: Vec<ConceptMapping>,
     }
 );
@@ -219,6 +231,9 @@ impl MappableConcept {
             id: None,
             extensions: None,
             concept_type: None,
+            r#type: None,
+            aliases: None,
+            description: None,
             name,
             primary_coding,
             mappings: None,
