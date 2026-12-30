@@ -22,6 +22,7 @@ example downloads GRCh38 chromosome 19 from NCBI into the default Refget
 store at `~/.cache/vrs/refget`, then prints a normalized VRS Allele as JSON.
 
 ```sh
+./target/release/vrs dataproxy fetch NC_000019.10
 ./target/release/vrs translate 19-44908822-C-T --assembly GRCh38
 ```
 
@@ -31,7 +32,6 @@ Fetch the reference sequence for each chromosome in your input file first.
 For a GRCh38 chromosome 19 VCF, reuse the sequence from the example above.
 
 ```sh
-./target/release/vrs dataproxy fetch NC_000019.10
 ./target/release/vrs annotate-vcf chr19.vcf.gz --assembly GRCh38 -o annotated.vcf.gz
 ```
 
