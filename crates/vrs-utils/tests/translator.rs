@@ -11,7 +11,12 @@ struct Reference;
 impl DataProxy for Reference {
     fn get_aliases(&self, id: &str) -> Result<Vec<String>, DataProxyError> {
         self.get_length(id)?;
-        Ok(vec!["refseq:NC_000019.10".into(), ID.into()])
+        // Providers may repeat a qualified alias.
+        Ok(vec![
+            "refseq:NC_000019.10".into(),
+            ID.into(),
+            "refseq:NC_000019.10".into(),
+        ])
     }
     fn get_length(&self, id: &str) -> Result<i64, DataProxyError> {
         match id {
@@ -152,7 +157,7 @@ fn spdi_snv() {
             .unwrap()
             .is_empty()
     );
-    a.location = vrs::models::SequenceLocationOrIri::IriReference("example".into());
+    a.location = vrs::models::SequenceLocationOrIri::IriReference("example".parse().unwrap());
     assert!(matches!(
         t.to_spdi(&a),
         Err(TranslationError::UnsupportedSpdi)
@@ -195,6 +200,8 @@ fn spdi_validation() {
 // from its SeqRepo cassettes. Raw imports need only alias and bounds lookups.
 struct Window {
     alias: String,
+    assembly_alias: Option<String>,
+    length: i64,
     id: String,
     offset: i64,
     bases: String,
@@ -202,8 +209,8 @@ struct Window {
 
 impl DataProxy for Window {
     fn get_length(&self, id: &str) -> Result<i64, DataProxyError> {
-        assert!(id == self.alias || id == self.id);
-        Ok(250_000_000)
+        assert!(id == self.alias || id == self.id || self.assembly_alias.as_deref() == Some(id));
+        Ok(self.length)
     }
     fn get_aliases(&self, id: &str) -> Result<Vec<String>, DataProxyError> {
         self.get_length(id)?;
@@ -231,7 +238,10 @@ fn python_spdi_parity() {
         let expected = &case["expected"];
         for input in case["inputs"].as_array().unwrap() {
             let expr = input.as_str().unwrap();
+            let gnomad = case["gnomad"].as_str();
             let reference = Window {
+                assembly_alias: gnomad.map(|g| format!("GRCh38:{}", g.split_once('-').unwrap().0)),
+                length: 250_000_000,
                 alias: format!("refseq:{}", expr.split_once(':').unwrap().0),
                 id: format!(
                     "ga4gh:{}",
@@ -258,6 +268,15 @@ fn python_spdi_parity() {
                     rle_seq_limit: limit,
                 });
                 let a = t.from_spdi(expr).unwrap();
+                if let Some(g) = gnomad {
+                    let from_gnomad = t.from_gnomad(g).unwrap();
+                    assert_eq!(from_gnomad, a, "{g} at limit {limit:?}");
+                    assert_eq!(
+                        t.to_spdi_with_options(&from_gnomad, Some("refseq"), None)
+                            .unwrap(),
+                        [expr]
+                    );
+                }
                 let mut want = expected.clone();
                 if limit.is_some_and(|n| want["state"]["length"].as_u64().unwrap() > n as u64) {
                     want["state"].as_object_mut().unwrap().remove("sequence");
@@ -270,4 +289,29 @@ fn python_spdi_parity() {
             }
         }
     }
+}
+
+// VRS-Python test_location_bounds.py and the spdi-insertion-at-end cassette.
+#[test]
+fn spdi_transcript_bounds() {
+    let reference = Window {
+        alias: "refseq:NM_000551.3".into(),
+        assembly_alias: None,
+        length: 4560,
+        id: "ga4gh:SQ.v_QTc1p-MUYdgrRv4LMT6ByXIOsdw3C_".into(),
+        offset: 4559,
+        bases: "G".into(),
+    };
+    let t = AlleleTranslator::new(&reference);
+    let a = t.from_spdi("NM_000551.3:4560:0:AAA").unwrap();
+    let loc = to_value(&a.location).unwrap();
+    assert_eq!(loc["start"], 4560);
+    assert_eq!(loc["end"], 4560);
+    assert_eq!(t.to_spdi(&a).unwrap(), ["NM_000551.3:4560::AAA"]);
+    assert!(matches!(
+        t.from_spdi("NM_000551.3:5000:0:AAA"),
+        Err(TranslationError::Provider(DataProxyError::InvalidLocation(
+            _
+        )))
+    ));
 }

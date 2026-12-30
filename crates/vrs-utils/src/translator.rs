@@ -1,7 +1,7 @@
 //! Import gnomAD and VCF alleles and translate between SPDI and VRS.
 use bioutils::accessions::{AccessionError, coerce_namespace};
 use regex::Regex;
-use std::sync::LazyLock;
+use std::{collections::HashSet, sync::LazyLock};
 use thiserror::Error;
 use vrs::{
     dataproxy::{DataProxy, DataProxyError},
@@ -127,7 +127,10 @@ impl<'a> AlleleTranslator<'a> {
         )
     }
 
-    /// Import SPDI. As in vrs-python, a literal deletion supplies only its length.
+    /// Import zero-based SPDI such as `NC_000019.10:44908821:1:T`.
+    /// An empty deletion or `0` denotes an insertion. As in VRS-Python,
+    /// a literal deletion supplies only its length, even with validation enabled.
+    /// Bounds are always checked. Normalization and identification default to on.
     pub fn from_spdi(&self, expression: &str) -> Result<Allele, TranslationError> {
         let fields = SPDI_RE
             .captures(expression)
@@ -151,12 +154,15 @@ impl<'a> AlleleTranslator<'a> {
     }
 
     /// Export RefSeq SPDI expressions with numeric nonempty deletions.
+    /// Insertions have an empty deletion field. The alternate sequence is
+    /// reconstructed from the reference for reference-length expressions.
     pub fn to_spdi(&self, allele: &Allele) -> Result<Vec<String>, TranslationError> {
         self.to_spdi_with_options(allele, Some("refseq"), Some(0))
     }
 
     /// Export the allele as supplied. None selects all namespaces or unlimited
     /// reference sequence, respectively. Longer deletions use a numeric length.
+    /// Unique qualified aliases retain provider order. No matches yield an empty list.
     pub fn to_spdi_with_options(
         &self,
         allele: &Allele,
@@ -177,9 +183,13 @@ impl<'a> AlleleTranslator<'a> {
         };
         let id = format!("ga4gh:{}", sr.refget_accession.as_str());
         let aliases = self.provider.get_aliases(&id)?;
+        let mut seen = HashSet::new();
         let names: Vec<_> = aliases
             .iter()
             .filter_map(|alias| {
+                if !seen.insert(alias) {
+                    return None;
+                }
                 let (ns, name) = alias.split_once(':')?;
                 namespace.is_none_or(|wanted| wanted == ns).then_some(name)
             })

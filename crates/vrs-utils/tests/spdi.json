@@ -112,6 +112,7 @@
     ],
     "window": "TCTCCTG",
     "offset": 145916838,
+    "gnomad": "1-145916840-CTCCT-CT",
     "expected": {
       "type": "Allele",
       "location": {
@@ -137,6 +138,7 @@
     ],
     "window": "TGGGTCCAGGCACCGGCGCCCAGCCCCCGTGGGGTGTCCAGGGCGGGTCCAGGCACCGGCGCCCAGCCCCCGTGGGGTGTCCAGGGCGGGTCCAGGCACCGGCGCCCAGCCCCCA",
     "offset": 5033799,
+    "gnomad": "21-5033800-TGGGTCCAGGCACCGGCGCCCAGCCCCCGTGGGGTGTCCAGGGC-T",
     "expected": {
       "location": {
         "start": 5033800,
@@ -162,6 +164,7 @@
     ],
     "window": "GGTGCCCGC",
     "offset": 2228954,
+    "gnomad": "1-2228956-GTGCCCG-GTGCCCGTGCCCG",
     "expected": {
       "type": "Allele",
       "location": {
@@ -187,6 +190,7 @@
     ],
     "window": "TAAAAAAAAAG",
     "offset": 236900408,
+    "gnomad": "1-236900410-A-AAA",
     "expected": {
       "location": {
         "end": 236900418,
@@ -212,6 +216,7 @@
     ],
     "window": "TAAAAAAAAAG",
     "offset": 236900408,
+    "gnomad": "1-236900410-A-AAAAAAAAAAAA",
     "expected": {
       "location": {
         "end": 236900418,
