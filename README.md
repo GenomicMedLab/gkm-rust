@@ -2,7 +2,7 @@
 
 This workspace ports the Python Genomic Knowledge Models (GKM) libraries to Rust.
 
-Everything is very WIP, but results are promising; the first pass at VCF annotation 
+Everything is very WIP, but results are promising; the first pass at VCF annotation
 achieves a ~50x speedup over comparable Python functions.
 
 ## Getting started
@@ -57,7 +57,7 @@ that Rust and Python produce matching outputs for the same inputs.
 | [bioutils](https://github.com/biocommons/bioutils) | `bioutils` | :white_check_mark: | 1-to-1 Python module to Rust port | :x: |
 | [GKM-Core](https://github.com/ga4gh/vrs-python) | `gkm-core` | :white_check_mark: | Serde-based schema objects | :x: |
 | [VRS-Python](https://github.com/ga4gh/vrs-python) | `vrs` | :white_check_mark: | Serde-based schema objects and normalization tooling | :x: |
-| [VRS-Python extras](https://github.com/ga4gh/vrs-python) | `vrs-utils` | :construction: | VCF translation and annotation; additional translation support remains incomplete | :x: |
+| [VRS-Python extras](https://github.com/ga4gh/vrs-python) | `vrs-utils` | :construction: | SPDI/VCF translation; VCF annotation; HGVS translation remains TBD | :x: |
 | [Cat-VRS](https://github.com/ga4gh/cat-vrs-python) | n/a | :x: | not started yet | :x: |
 | [VA-Spec](https://github.com/ga4gh/va-spec-python) | n/a | :x: | not started yet | :x: |
 | [GKM Bundling](https://github.com/ga4gh/gkm-starter-kit)| n/a | :x: | not started yet | :x: |
