@@ -5,6 +5,7 @@ edition = "2024"
 description = "Translation utilities for GA4GH VRS"
 
 [dependencies]
+bioutils = { path = "../bioutils" }
 vrs = { path = "../vrs" }
 regex = "1"
 thiserror = "2"

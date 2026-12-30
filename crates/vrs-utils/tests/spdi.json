@@ -1,0 +1,339 @@
+[
+  {
+    "inputs": [
+      "NC_000019.10:44908821:1:T"
+    ],
+    "expected": {
+      "location": {
+        "end": 44908822,
+        "start": 44908821,
+        "sequenceReference": {
+          "refgetAccession": "SQ.IIB53T8CNeJJdUqzn9V_JnRtQadwWCbl",
+          "type": "SequenceReference"
+        },
+        "type": "SequenceLocation"
+      },
+      "state": {
+        "sequence": "T",
+        "type": "LiteralSequenceExpression"
+      },
+      "type": "Allele"
+    }
+  },
+  {
+    "inputs": [
+      "NC_012920.1:10082:A:G"
+    ],
+    "expected": {
+      "location": {
+        "start": 10082,
+        "end": 10083,
+        "sequenceReference": {
+          "refgetAccession": "SQ.k3grVkjY-hoWcCUojHw6VU6GE3MZ8Sct",
+          "type": "SequenceReference"
+        },
+        "type": "SequenceLocation"
+      },
+      "state": {
+        "sequence": "G",
+        "type": "LiteralSequenceExpression"
+      },
+      "type": "Allele"
+    }
+  },
+  {
+    "inputs": [
+      "NC_000013.11:20003010::G",
+      "NC_000013.11:20003010:0:G"
+    ],
+    "expected": {
+      "location": {
+        "end": 20003010,
+        "start": 20003010,
+        "sequenceReference": {
+          "refgetAccession": "SQ._0wi-qoDrvram155UmcSC-zA5ZK4fpLT",
+          "type": "SequenceReference"
+        },
+        "type": "SequenceLocation"
+      },
+      "state": {
+        "sequence": "G",
+        "type": "LiteralSequenceExpression"
+      },
+      "type": "Allele"
+    }
+  },
+  {
+    "inputs": [
+      "NC_000013.11:20003096:C:",
+      "NC_000013.11:20003096:1:"
+    ],
+    "expected": {
+      "location": {
+        "end": 20003097,
+        "start": 20003096,
+        "sequenceReference": {
+          "refgetAccession": "SQ._0wi-qoDrvram155UmcSC-zA5ZK4fpLT",
+          "type": "SequenceReference"
+        },
+        "type": "SequenceLocation"
+      },
+      "state": {
+        "sequence": "",
+        "type": "LiteralSequenceExpression"
+      },
+      "type": "Allele"
+    }
+  },
+  {
+    "inputs": [
+      "NC_000013.11:19993837:GT:GTGT"
+    ],
+    "expected": {
+      "location": {
+        "end": 19993839,
+        "start": 19993837,
+        "sequenceReference": {
+          "refgetAccession": "SQ._0wi-qoDrvram155UmcSC-zA5ZK4fpLT",
+          "type": "SequenceReference"
+        },
+        "type": "SequenceLocation"
+      },
+      "state": {
+        "sequence": "GTGT",
+        "type": "LiteralSequenceExpression"
+      },
+      "type": "Allele"
+    }
+  },
+  {
+    "inputs": [
+      "NC_000001.11:145916839:CTCCT:CT"
+    ],
+    "window": "TCTCCTG",
+    "offset": 145916838,
+    "gnomad": "1-145916840-CTCCT-CT",
+    "expected": {
+      "type": "Allele",
+      "location": {
+        "type": "SequenceLocation",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "refgetAccession": "SQ.Ya6Rs7DHhDeg7YaOSg1EoNi3U_nQ9SvO"
+        },
+        "start": 145916839,
+        "end": 145916844
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 2,
+        "sequence": "CT",
+        "repeatSubunitLength": 3
+      }
+    }
+  },
+  {
+    "inputs": [
+      "NC_000021.9:5033800:GGGTCCAGGCACCGGCGCCCAGCCCCCGTGGGGTGTCCAGGGCGGGTCCAGGCACCGGCGCCCAGCCCCCGTGGGGTGTCCAGGGCGGGTCCAGGCACCGGCGCCCAGCCCCC:GGGTCCAGGCACCGGCGCCCAGCCCCCGTGGGGTGTCCAGGGCGGGTCCAGGCACCGGCGCCCAGCCCCC"
+    ],
+    "window": "TGGGTCCAGGCACCGGCGCCCAGCCCCCGTGGGGTGTCCAGGGCGGGTCCAGGCACCGGCGCCCAGCCCCCGTGGGGTGTCCAGGGCGGGTCCAGGCACCGGCGCCCAGCCCCCA",
+    "offset": 5033799,
+    "gnomad": "21-5033800-TGGGTCCAGGCACCGGCGCCCAGCCCCCGTGGGGTGTCCAGGGC-T",
+    "expected": {
+      "location": {
+        "start": 5033800,
+        "end": 5033913,
+        "sequenceReference": {
+          "refgetAccession": "SQ.5ZUqxCmDDgN4xTRbaSjN8LwgZironmB8",
+          "type": "SequenceReference"
+        },
+        "type": "SequenceLocation"
+      },
+      "state": {
+        "length": 70,
+        "repeatSubunitLength": 43,
+        "type": "ReferenceLengthExpression",
+        "sequence": "GGGTCCAGGCACCGGCGCCCAGCCCCCGTGGGGTGTCCAGGGCGGGTCCAGGCACCGGCGCCCAGCCCCC"
+      },
+      "type": "Allele"
+    }
+  },
+  {
+    "inputs": [
+      "NC_000001.11:2228955:GTGCCCG:GTGCCCGTGCCCG"
+    ],
+    "window": "GGTGCCCGC",
+    "offset": 2228954,
+    "gnomad": "1-2228956-GTGCCCG-GTGCCCGTGCCCG",
+    "expected": {
+      "type": "Allele",
+      "location": {
+        "type": "SequenceLocation",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "refgetAccession": "SQ.Ya6Rs7DHhDeg7YaOSg1EoNi3U_nQ9SvO"
+        },
+        "start": 2228955,
+        "end": 2228962
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 13,
+        "sequence": "GTGCCCGTGCCCG",
+        "repeatSubunitLength": 6
+      }
+    }
+  },
+  {
+    "inputs": [
+      "NC_000001.11:236900409:AAAAAAAAA:AAAAAAAAAAA"
+    ],
+    "window": "TAAAAAAAAAG",
+    "offset": 236900408,
+    "gnomad": "1-236900410-A-AAA",
+    "expected": {
+      "location": {
+        "end": 236900418,
+        "sequenceReference": {
+          "refgetAccession": "SQ.Ya6Rs7DHhDeg7YaOSg1EoNi3U_nQ9SvO",
+          "type": "SequenceReference"
+        },
+        "start": 236900409,
+        "type": "SequenceLocation"
+      },
+      "state": {
+        "length": 11,
+        "repeatSubunitLength": 2,
+        "sequence": "AAAAAAAAAAA",
+        "type": "ReferenceLengthExpression"
+      },
+      "type": "Allele"
+    }
+  },
+  {
+    "inputs": [
+      "NC_000001.11:236900409:AAAAAAAAA:AAAAAAAAAAAAAAAAAAAA"
+    ],
+    "window": "TAAAAAAAAAG",
+    "offset": 236900408,
+    "gnomad": "1-236900410-A-AAAAAAAAAAAA",
+    "expected": {
+      "location": {
+        "end": 236900418,
+        "sequenceReference": {
+          "refgetAccession": "SQ.Ya6Rs7DHhDeg7YaOSg1EoNi3U_nQ9SvO",
+          "type": "SequenceReference"
+        },
+        "start": 236900409,
+        "type": "SequenceLocation"
+      },
+      "state": {
+        "length": 20,
+        "repeatSubunitLength": 1,
+        "sequence": "AAAAAAAAAAAAAAAAAAAA",
+        "type": "ReferenceLengthExpression"
+      },
+      "type": "Allele"
+    }
+  },
+  {
+    "inputs": [
+      "NC_000001.11:930081:GCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACC:GCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACC"
+    ],
+    "window": "AGCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACCA",
+    "offset": 930080,
+    "expected": {
+      "type": "Allele",
+      "location": {
+        "type": "SequenceLocation",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "refgetAccession": "SQ.Ya6Rs7DHhDeg7YaOSg1EoNi3U_nQ9SvO"
+        },
+        "start": 930081,
+        "end": 930152
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 50,
+        "sequence": "GCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACC",
+        "repeatSubunitLength": 21
+      }
+    }
+  },
+  {
+    "inputs": [
+      "NC_000001.11:930081:GCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACC:GCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACC"
+    ],
+    "window": "AGCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACCA",
+    "offset": 930080,
+    "expected": {
+      "type": "Allele",
+      "location": {
+        "type": "SequenceLocation",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "refgetAccession": "SQ.Ya6Rs7DHhDeg7YaOSg1EoNi3U_nQ9SvO"
+        },
+        "start": 930081,
+        "end": 930152
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 92,
+        "sequence": "GCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACC",
+        "repeatSubunitLength": 21
+      }
+    }
+  },
+  {
+    "inputs": [
+      "NC_000001.11:930089:TTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACC:TTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACC"
+    ],
+    "window": "TTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACC",
+    "offset": 930089,
+    "expected": {
+      "type": "Allele",
+      "location": {
+        "type": "SequenceLocation",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "refgetAccession": "SQ.Ya6Rs7DHhDeg7YaOSg1EoNi3U_nQ9SvO"
+        },
+        "start": 930089,
+        "end": 930152
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 63,
+        "sequence": "TTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACCTTCCTCTCCTCCTGCCCCACC",
+        "repeatSubunitLength": 63
+      }
+    }
+  },
+  {
+    "inputs": [
+      "NC_000001.11:100210777:AA:AA"
+    ],
+    "window": "AA",
+    "offset": 100210777,
+    "expected": {
+      "type": "Allele",
+      "location": {
+        "type": "SequenceLocation",
+        "sequenceReference": {
+          "type": "SequenceReference",
+          "refgetAccession": "SQ.Ya6Rs7DHhDeg7YaOSg1EoNi3U_nQ9SvO"
+        },
+        "start": 100210777,
+        "end": 100210779
+      },
+      "state": {
+        "type": "ReferenceLengthExpression",
+        "length": 2,
+        "repeatSubunitLength": 2,
+        "sequence": "AA"
+      }
+    }
+  }
+]
